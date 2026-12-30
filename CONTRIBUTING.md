@@ -37,6 +37,7 @@ node --test
 node tools/review.mjs
 ~~~
 
+- 首屏内容有变化时，清空搜索、筛选和收藏，分别打开 `index.html` 和 `index.html#lang=en`。手动更新 `web/preview.png` 与 `web/preview.en.png`（1210 × 805，缩放 100%）。只截目录本身。生成器和 CI 不会刷新截图。
 - 联网运行 `node tools/links.mjs` 检查公开仓库主页。加 `--evidence` 还会核对指定提交下的说明和许可路径。脚本只检查 HTML 响应，许可内容仍需人工确认。
 - 可选运行 `python3 -I -B tools/smoke.py`。需要 Python 3.9 或更高版本和可写目录。脚本从六个候选命令中选取已安装的工具，使用临时样本和本机回环地址。跳过项不计通过，全部跳过时返回失败。
 - 在 PR 中写明变动原因、上游依据、实际执行的检查和未覆盖项。主分支推送和面向主分支的 PR 会触发离线 CI。联网任务仅从受信的 `main` 手动选择 `live` 运行。保留只读权限和固定提交号，勿引入密钥或执行清单中的上游代码。
@@ -76,6 +77,7 @@ In [routes.json](data/routes.json), keep a stable `id` and bilingual `title`, `g
 
 Run the four commands [above](#提交前复查) at the repository root with Node.js 22 or later. Commit both generated READMEs and `index.html` alongside the data. Open the local page and check search, language switching and the updated entry.
 
+- When the first screen changes, clear the search, filters and bookmarks. Open `index.html` and `index.html#lang=en`. Refresh `web/preview.png` and `web/preview.en.png` manually at 1210 × 805 and 100% zoom. Capture only the directory. The builder and CI leave the images unchanged.
 - Run `node tools/links.mjs` online for public repository pages. Add `--evidence` to check pinned README and license paths. Inspect the terms yourself even when the HTML check succeeds.
 - Optionally run `python3 -I -B tools/smoke.py` in a writable directory with Python 3.9 or later. It exercises available tools from a set of six using temporary samples and loopback HTTP. Missing commands are skipped. An entirely skipped run fails.
 - In your PR, explain the change, public evidence, checks run and limitations. Pushes to `main` and PRs targeting it trigger offline checks. Run live checks manually on trusted `main` with `live` enabled. Keep read-only permissions and pinned actions. Never introduce secrets or execute catalog entries in CI.
