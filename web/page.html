@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Awesome Vibe Coding</title>
+<link rel="icon" href="web/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="web/style.css">
+<script defer src="web/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#search" data-label="skip">跳至搜索</a>
+<header>
+  <div class="brand"><img src="web/mark.svg" alt="" width="32" height="32">Vibe Coding <span> / </span> <strong data-label="library">资源库</strong></div>
+  <nav aria-label="Directory">
+    <a href="https://github.com/RanchoNICEGUY/awesome-vibe-coding">GitHub ↗</a>
+    <button id="language" lang="en">English</button>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <h1 lang="en">Awesome Vibe Coding<span>.</span></h1>
+      <p data-label="subtitle">修一个搜索框，检查键盘操作，或把小表格做成离线报告。选一条路线开始。</p>
+    </div>
+    <p class="stamp" id="stamp"></p>
+  </div>
+  <div class="trackbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/>
+      </svg>
+      <input type="search" id="search" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" maxlength="160">
+      <kbd>/</kbd>
+    </label>
+    <label class="path"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 18h11a3 3 0 1 0 0-6H9a3 3 0 1 1 0-6h9m-4-4 4 4-4 4"/><circle cx="4" cy="18" r="2"/></svg><select id="route"></select></label>
+    <button id="saved" aria-pressed="false"><span data-label="shortlist">已选</span><b id="size">0</b></button>
+    <button id="export" class="dark" data-label="export" disabled>导出清单</button>
+  </div>
+  <div class="layout">
+    <aside>
+      <h2 data-label="browse">按任务浏览</h2>
+      <div id="navigation"></div>
+      <select id="category"></select>
+    </aside>
+    <section class="results" aria-label="Results">
+      <div id="guide" hidden></div>
+      <div class="filters">
+        <select id="priority"></select>
+        <select id="level"></select>
+        <select id="sort"></select>
+        <button id="reset" data-label="reset" hidden>清除筛选</button>
+      </div>
+      <div class="summary">
+        <p id="count" role="status"></p>
+        <details id="help"><summary data-label="about">如何核验</summary><p data-label="explain"></p></details>
+      </div>
+      <h2 class="sr" data-label="results">资源列表</h2>
+      <div id="items"></div>
+      <div id="empty" hidden><h2 data-label="empty">没有匹配的条目</h2><p id="hint"></p><button class="dark" id="again" data-label="browseAll">浏览全部</button></div>
+    </section>
+  </div>
+  <p class="sr" id="feedback" aria-live="polite"></p>
+  <noscript><p>请启用 JavaScript 或查看完整目录 · <a href="README.md">中文</a> · <a href="README.en.md">English</a></p></noscript>
+</main>
+<footer><span data-label="disclaimer">原始代码、素材和服务遵循各自条款。</span><button id="top" data-label="top">回到顶部 ↑</button></footer>
+<script id="records" type="application/json">@@DATA@@</script>
+</body>
+</html>

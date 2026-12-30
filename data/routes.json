@@ -1,0 +1,251 @@
+[
+  {
+    "id": "first-change",
+    "title": {
+      "zh": "给搜索框修一个小问题",
+      "en": "Fix one search bug"
+    },
+    "goal": {
+      "zh": "让搜索忽略首尾空格，同时保留词组中间的空格。",
+      "en": "Make search ignore surrounding spaces while preserving spaces between words."
+    },
+    "steps": [
+      {
+        "repo": "github/spec-kit",
+        "task": {
+          "zh": "写下三种输入的预期结果，包括只输入空格。",
+          "en": "Specify expected results for three queries, including one made entirely of spaces."
+        }
+      },
+      {
+        "repo": "vitest-dev/vitest",
+        "task": {
+          "zh": "用原词、带首尾空格的词和全空格输入复现问题。",
+          "en": "Reproduce the bug with a phrase, a padded copy and a spaces-only query."
+        }
+      },
+      {
+        "repo": "openai/codex",
+        "task": {
+          "zh": "请助手只改查询处理函数，再跑同一组测试。",
+          "en": "Ask the assistant to change only the query handler and rerun those tests."
+        }
+      },
+      {
+        "repo": "git/git",
+        "task": {
+          "zh": "对照工作区和暂存区，确认只有查询函数和测试发生变化。",
+          "en": "Compare working and staged changes. Only the query handler and tests should differ."
+        }
+      }
+    ],
+    "done": {
+      "zh": "前两次都找到同一词组，全空格输入显示全部结果。",
+      "en": "The first two searches find the same phrase. The blank query shows all results."
+    }
+  },
+  {
+    "id": "keyboard-form",
+    "title": {
+      "zh": "用键盘完成一次表单纠错",
+      "en": "Correct a form with the keyboard"
+    },
+    "goal": {
+      "zh": "让只用键盘的访客也能发现并补填遗漏的日期。",
+      "en": "Help keyboard users find and fill in a missing date."
+    },
+    "steps": [
+      {
+        "repo": "penpot/penpot",
+        "task": {
+          "zh": "画出日期为空、提示错误和补填成功三种状态。",
+          "en": "Sketch the empty field, its error state and the corrected form."
+        }
+      },
+      {
+        "repo": "adobe/react-spectrum",
+        "task": {
+          "zh": "给必填日期加可见标签，将错误提示关联到字段。",
+          "en": "Add a visible label to the required date field and associate the error with it."
+        }
+      },
+      {
+        "repo": "testing-library/user-event",
+        "task": {
+          "zh": "用键盘提交空表单，检查焦点并保留报错状态。",
+          "en": "Submit the blank form by keyboard and check focus while the error is visible."
+        }
+      },
+      {
+        "repo": "dequelabs/axe-core",
+        "task": {
+          "zh": "扫描报错状态，再用键盘补填日期并重新提交。",
+          "en": "Scan the error state, then enter a date by keyboard and resubmit."
+        }
+      }
+    ],
+    "done": {
+      "zh": "空提交后焦点回到日期栏，补填后提示消失。",
+      "en": "An empty submission returns focus to the date. The error clears once the date is valid."
+    }
+  },
+  {
+    "id": "reduced-motion",
+    "title": {
+      "zh": "让卡片响应减弱动态偏好",
+      "en": "Respect reduced motion on expanding cards"
+    },
+    "goal": {
+      "zh": "让两种动效偏好下的访客都能读完卡片详情。",
+      "en": "Make the full card readable with either motion preference."
+    },
+    "steps": [
+      {
+        "repo": "addyosmani/web-quality-skills",
+        "task": {
+          "zh": "参考无障碍检查项，列出展开前后必须可见的内容。",
+          "en": "Use the accessibility guidance to list what must be visible before and after expansion."
+        }
+      },
+      {
+        "repo": "motiondivision/motion",
+        "task": {
+          "zh": "普通模式平滑展开，开启减弱动态后直接显示详情。",
+          "en": "Animate expansion normally and reveal details immediately when reduced motion is requested."
+        }
+      },
+      {
+        "repo": "microsoft/playwright",
+        "task": {
+          "zh": "分别模拟两种系统偏好，用键盘展开再收起卡片。",
+          "en": "Emulate both preferences and expand and collapse the card by keyboard."
+        }
+      }
+    ],
+    "done": {
+      "zh": "两次显示相同文字，减弱动态时内容不会滑动。",
+      "en": "Both modes reveal the same text. Nothing slides in reduced-motion mode."
+    }
+  },
+  {
+    "id": "local-report",
+    "title": {
+      "zh": "从一张小表生成离线报告",
+      "en": "Turn a tiny CSV into an offline report"
+    },
+    "goal": {
+      "zh": "用三行虚构订单做一份可在本机打开的汇总页。",
+      "en": "Build a local summary page from three fictional orders."
+    },
+    "steps": [
+      {
+        "repo": "wireservice/csvkit",
+        "task": {
+          "zh": "自建三行订单，金额填 2、3 和 5，核对金额列名。",
+          "en": "Create three orders with amounts 2, 3 and 5. Check the amount column name."
+        }
+      },
+      {
+        "repo": "duckdb/duckdb",
+        "task": {
+          "zh": "在本机读取表格，算出行数与金额总和。",
+          "en": "Query the local CSV for the row count and the sum of the amounts."
+        }
+      },
+      {
+        "repo": "jgm/pandoc",
+        "task": {
+          "zh": "把两项结果写进 Markdown 表格，转成独立网页。",
+          "en": "Put both figures in a Markdown table and convert it to standalone HTML."
+        }
+      }
+    ],
+    "done": {
+      "zh": "断网打开报告，能读到 3 笔订单和总额 10。",
+      "en": "Open the report offline and confirm it shows three orders totaling 10."
+    }
+  },
+  {
+    "id": "read-only-tools",
+    "title": {
+      "zh": "给助手接入一个只读查询工具",
+      "en": "Connect a single read-only lookup"
+    },
+    "goal": {
+      "zh": "只允许查询一张虚构商品表，不接触文件或真实账户。",
+      "en": "Allow lookups in a fictional product table without touching files or real accounts."
+    },
+    "steps": [
+      {
+        "repo": "modelcontextprotocol/python-sdk",
+        "task": {
+          "zh": "用内存里的两条样例，只注册按编号查商品的函数。",
+          "en": "Keep two records in memory and expose only a lookup by product ID."
+        }
+      },
+      {
+        "repo": "modelcontextprotocol/inspector",
+        "task": {
+          "zh": "连接自建本机服务，分别查询有效编号和未知编号。",
+          "en": "Connect to your own local server. Try a known ID and an unknown one."
+        }
+      },
+      {
+        "repo": "openai/openai-agents-python",
+        "task": {
+          "zh": "在本机列出可用工具，核对助手只能调用查询函数。",
+          "en": "List the available tools locally and check that the agent can call only the lookup."
+        }
+      }
+    ],
+    "done": {
+      "zh": "有效编号返回对应商品，未知编号提示未找到，工具列表只有一项。",
+      "en": "A known ID returns its product. An unknown ID returns a miss. The tool list has one entry."
+    }
+  },
+  {
+    "id": "local-handoff",
+    "title": {
+      "zh": "交付前在本机预演静态网站",
+      "en": "Rehearse a static site handoff locally"
+    },
+    "goal": {
+      "zh": "用独立的构建目录，检查哪些文件会交给访客。",
+      "en": "Inspect the files visitors would receive from a separate build directory."
+    },
+    "steps": [
+      {
+        "repo": "gitleaks/gitleaks",
+        "task": {
+          "zh": "扫描自己的构建目录，逐条核查脱敏后的告警。",
+          "en": "Scan your build directory and review each redacted alert."
+        }
+      },
+      {
+        "repo": "anchore/syft",
+        "task": {
+          "zh": "为构建目录生成依赖清单，对照预期逐项核实。",
+          "en": "Generate a package inventory of the build and compare it with your expectations."
+        }
+      },
+      {
+        "repo": "caddyserver/caddy",
+        "task": {
+          "zh": "在构建目录外放置测试文件 probe.txt，仅在回环地址托管构建目录。",
+          "en": "Put a dummy probe.txt outside the build folder. Serve only that folder on loopback."
+        }
+      },
+      {
+        "repo": "curl/curl",
+        "task": {
+          "zh": "请求首页和 /probe.txt，确认依次返回 200 和 404。",
+          "en": "Request / and /probe.txt and expect 200 and 404 respectively."
+        }
+      }
+    ],
+    "done": {
+      "zh": "首页返回成功，目录外测试文件返回未找到，告警均已核查。",
+      "en": "The home page succeeds, the outside file returns 404 and all alerts have been reviewed."
+    }
+  }
+]
