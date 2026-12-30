@@ -50,6 +50,9 @@ const index = new Map(items.map(item=>[item.repo, [
 ].join(' ').normalize('NFKC').toLowerCase()]));
 const filters = ['category','level','priority','sort','route'];
 const search = $('search');
+const totals = Object.fromEntries(Object.keys(levels).map(level => [
+  level, items.filter(item => item.level === level).length
+]));
 const picked = new Set();
 const expanded = new Set();
 let lang = 'zh', onlySaved = false;
@@ -189,7 +192,19 @@ function row(item,place,step) {
   return article;
 }
 
+function syncTested() {
+  const active = $('level').value==='tried';
+  $('tested').setAttribute('aria-pressed', String(active));
+  const action=active ? (lang==='zh'?'显示全部资源':'Show all resources')
+    : (lang==='zh'?'从已实测开始':'Start with tested tools');
+  $('quickName').textContent=action+' · '+(active ? items.length : totals.tried);
+  $('breakdown').textContent=lang==='zh'
+    ? totals.readme+' 项仅核对说明 · '+totals.review+' 项许可待核'
+    : totals.readme+' README only · '+totals.review+' licenses pending review';
+}
+
 function render() {
+  syncTested();
   const words=search.value.normalize('NFKC').toLowerCase().trim().split(/\s+/);
   const path=routes.find(r=>r.id===$('route').value);
   const stepByRepo=new Map((path?.steps||[]).map((step,i)=>[step.repo,{...step,n:i+1}]));
@@ -276,6 +291,15 @@ $('language').onclick=()=>{lang=lang==='zh'?'en':'zh'; controls(); render();};
 $('saved').onclick=()=>{onlySaved=!onlySaved; search.value=''; filters.forEach(id=>$(id).value=''); render();};
 $('export').onclick=download;
 $('reset').onclick=$('again').onclick=reset;
+$('tested').onclick=()=>{
+  const showAll=$('level').value==='tried';
+  search.value='';
+  onlySaved=false;
+  for (const id of filters) $(id).value='';
+  if (!showAll) $('level').value='tried';
+  render();
+  // The button stays focused. The status region announces how many tools matched.
+};
 $('top').onclick=()=>{window.scrollTo(0,0);search.focus();search.scrollIntoView({block:'nearest'});};
 document.querySelector('.skip').onclick=e=>{e.preventDefault();search.focus();};
 search.oninput=render;

@@ -28,6 +28,8 @@ function guide(lang) {
        `From fixing a search box to checking a build before it ships. Browse ${items.length} public repositories by ${total} topics, start with ${starters} picks or follow one of ${routes.length} short exercises.`),'',
     tr(`**核验于 ${checked}** · ${tested.length} 项做过局部实测，${count('readme')} 项核对了上游说明，${count('review')} 项许可范围待确认，仅供查阅。`,
        `**Checked ${checked}** · ${tested.length} scoped smoke tests, ${count('readme')} documentation reviews and ${count('review')} reference-only entries with unresolved license scope.`),'',
+    tr('**[从已实测开始](#哪些功能实际跑过)** · 每个实测条目均列出版本与具体操作。离线页面也有同名筛选按钮。',
+       '**[Start with tested tools](#what-we-ran)** · See the version and task behind each check, or use the matching filter in the offline index.'),'',
     tr('下载并解压后打开 ※index.html※。按 ※/※ 搜索，点击书签选择条目，导出 Markdown。筛选与选择只在当前网址的片段里保存。分享网址前请先检查你的搜索词。',
        'Download, extract and open ※index.html※. Press ※/※ to search, bookmark entries and export Markdown. Filters and picks live in the URL fragment. Check your search terms before sharing it.'),'',
     tr('![离线检索界面，含分类、实践路线和书签](web/preview.png)',

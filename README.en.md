@@ -6,6 +6,8 @@ From fixing a search box to checking a build before it ships. Browse 185 public 
 
 **Checked 2026-12-30** · 10 scoped smoke tests, 171 documentation reviews and 4 reference-only entries with unresolved license scope.
 
+**[Start with tested tools](#what-we-ran)** · See the version and task behind each check, or use the matching filter in the offline index.
+
 Download, extract and open `index.html`. Press `/` to search, bookmark entries and export Markdown. Filters and picks live in the URL fragment. Check your search terms before sharing it.
 
 ![Offline browser with categories, practice routes and bookmarks](web/preview.en.png)
